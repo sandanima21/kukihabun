@@ -1,0 +1,96 @@
+.kuki-navbar {
+  background: rgba(10, 10, 10, 0.96) !important;
+  border-bottom: 1px solid var(--border) !important;
+  backdrop-filter: blur(16px);
+  transition: all 0.3s ease;
+  padding: 0.6rem 0;
+}
+.kuki-navbar.scrolled {
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  border-bottom-color: rgba(201,168,76,0.3) !important;
+}
+
+.navbar-brand-btn { cursor: pointer; }
+.navbar-logo { border-radius: 8px; transition: transform 0.3s; }
+.navbar-logo:hover { transform: rotate(-5deg) scale(1.05); }
+.navbar-brand-text {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--gold) !important;
+  letter-spacing: 0.02em;
+}
+
+.kuki-nav-link {
+  background: none !important;
+  border: none !important;
+  color: rgba(240,236,224,0.75) !important;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem !important;
+  position: relative;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.kuki-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: all 0.3s;
+  transform: translateX(-50%);
+}
+.kuki-nav-link:hover, .kuki-nav-link.active {
+  color: var(--gold) !important;
+}
+.kuki-nav-link:hover::after, .kuki-nav-link.active::after { width: 70%; }
+
+.cart-btn { color: inherit; text-decoration: none; }
+.cart-btn img { filter: brightness(0.9); transition: filter 0.2s; }
+.cart-btn:hover img { filter: brightness(1.2); }
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: var(--gold);
+  color: #000;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.user-name { color: rgba(240,236,224,0.85); font-weight: 500; }
+.border-gold { border-color: var(--gold) !important; }
+
+.kuki-signin-btn {
+  background: transparent !important;
+  border: 1.5px solid var(--gold) !important;
+  color: var(--gold) !important;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 0.4rem 1.2rem;
+  transition: all 0.25s;
+}
+.kuki-signin-btn:hover {
+  background: var(--gold) !important;
+  color: #000 !important;
+  box-shadow: 0 0 16px rgba(201,168,76,0.4);
+}

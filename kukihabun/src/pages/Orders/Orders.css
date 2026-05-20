@@ -1,0 +1,23 @@
+.tracker-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #dee2e6;
+  margin-bottom: 4px;
+}
+.tracker-dot.done {
+  background: #0d6efd;
+}
+.order-tracker {
+  position: relative;
+}
+.order-tracker::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 7%;
+  right: 7%;
+  height: 2px;
+  background: #dee2e6;
+  z-index: 0;
+}

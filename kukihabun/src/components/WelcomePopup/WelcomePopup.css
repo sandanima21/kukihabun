@@ -1,0 +1,119 @@
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  cursor: pointer;
+}
+.welcome-enter  { opacity: 0; }
+.welcome-stay   { opacity: 1; }
+.welcome-exit   { opacity: 0; }
+
+.welcome-card {
+  text-align: center;
+  position: relative;
+  padding: 3rem 2.5rem;
+  background: linear-gradient(145deg, #1a1a1a, #141414);
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 24px;
+  max-width: 380px;
+  width: 90%;
+  animation: welcomeCardIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
+  box-shadow: 0 20px 80px rgba(201,168,76,0.15), 0 0 0 1px rgba(201,168,76,0.1);
+}
+
+@keyframes welcomeCardIn {
+  from { transform: scale(0.7) translateY(40px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);      opacity: 1; }
+}
+
+.welcome-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  animation: logoBounce 0.8s 0.3s both;
+}
+@keyframes logoBounce {
+  from { transform: scale(0) rotate(-20deg); }
+  to   { transform: scale(1) rotate(0); }
+}
+
+.welcome-check {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #000;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  animation: checkPop 0.5s 0.6s both, pulse-gold 1.5s 1s infinite;
+}
+@keyframes checkPop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.welcome-title {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 0.25rem;
+}
+.welcome-name {
+  font-size: 1.1rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.welcome-message {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.welcome-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 1.5rem;
+}
+.welcome-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+.welcome-dots span:nth-child(2) { animation-delay: 0.2s; }
+.welcome-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40%           { transform: scale(1.2); opacity: 1; }
+}
+
+/* Floating particles */
+.welcome-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 24px; }
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: particleFloat 2s calc(var(--i) * 0.15s) ease-out infinite;
+  left: calc(var(--i) * 8%);
+  top: 100%;
+}
+@keyframes particleFloat {
+  0%   { opacity: 0.8; transform: translateY(0) scale(1); }
+  100% { opacity: 0;   transform: translateY(-200px) scale(0.3); }
+}
